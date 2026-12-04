@@ -2,8 +2,18 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
-const DEFAULT_REGISTRY = "http://localhost:3000/r";
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const DEFAULT_REGISTRY = "bundled";
+
+async function resolveBundledRegistry() {
+  const distRegistry = resolve(__dirname, "r");
+  if (await exists(distRegistry)) return distRegistry;
+  const monorepoRegistry = resolve(__dirname, "../../../apps/web/public/r");
+  if (await exists(monorepoRegistry)) return monorepoRegistry;
+  throw new Error("Bundled registry not found. Pass --registry <url|path>.");
+}
 
 async function exists(p) {
   try {
@@ -52,6 +62,10 @@ function parseArgs(argv) {
 }
 
 async function fetchText(registryBase, relPath) {
+  if (registryBase === "bundled") {
+    const bundledDir = await resolveBundledRegistry();
+    return readFile(resolve(bundledDir, relPath), "utf8");
+  }
   if (!registryBase.startsWith("http://") && !registryBase.startsWith("https://")) {
     return readFile(resolve(registryBase, relPath), "utf8");
   }
