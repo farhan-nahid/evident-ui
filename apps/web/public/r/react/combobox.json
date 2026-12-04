@@ -1,0 +1,11 @@
+{
+  "name": "combobox",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/combobox.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nexport function Combobox({\n  options,\n  value,\n  onChange,\n  placeholder = \"Search...\",\n}: {\n  options: Array<{ label: string; value: string }>;\n  value?: string;\n  onChange?: (val: string) => void;\n  placeholder?: string;\n}) {\n  const [open, setOpen] = React.useState(false);\n  const [query, setQuery] = React.useState(\"\");\n  const filtered = options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()));\n  const selected = options.find((o) => o.value === value);\n\n  return (\n    <div className=\"ev-popover-wrap\" style={{ width: \"100%\" }}>\n      <button type=\"button\" className=\"ev-btn ev-btn-outline\" style={{ width: \"100%\", justifyContent: \"space-between\" }} onClick={() => setOpen(!open)}>\n        <span>{selected ? selected.label : placeholder}</span>\n        <span>▾</span>\n      </button>\n      {open && (\n        <div className=\"ev-popover-content\" style={{ width: \"100%\" }}>\n          <input\n            className=\"ev-input\"\n            placeholder={placeholder}\n            value={query}\n            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}\n            style={{ marginBottom: \"0.5rem\" }}\n          />\n          <div style={{ maxHeight: 160, overflowY: \"auto\" }}>\n            {filtered.length === 0 ? (\n              <div className=\"ev-muted\" style={{ padding: \"0.5rem\" }}>No results.</div>\n            ) : (\n              filtered.map((o) => (\n                <button\n                  key={o.value}\n                  type=\"button\"\n                  className=\"ev-menu-item\"\n                  onClick={() => { onChange?.(o.value); setOpen(false); }}\n                >\n                  <span>{o.label}</span>\n                  {o.value === value && <span>✓</span>}\n                </button>\n              ))\n            )}\n          </div>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

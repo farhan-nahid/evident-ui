@@ -1,0 +1,11 @@
+{
+  "name": "ev_badge",
+  "framework": "flutter",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "lib/components/ui/ev_badge.dart",
+      "content": "import 'package:flutter/material.dart';\nimport '../../packages/tokens/dist/evident_tokens.dart';\n\nenum EvBadgeVariant { primary, secondary, outline, destructive }\n\nclass EvBadge extends StatelessWidget {\n  final String label;\n  final EvBadgeVariant variant;\n\n  const EvBadge({\n    super.key,\n    required this.label,\n    this.variant = EvBadgeVariant.primary,\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n\n    Color bg;\n    Color fg;\n    Color border = Colors.transparent;\n\n    switch (variant) {\n      case EvBadgeVariant.primary:\n        bg = theme.primary;\n        fg = theme.primaryForeground;\n        break;\n      case EvBadgeVariant.secondary:\n        bg = theme.secondary;\n        fg = theme.secondaryForeground;\n        break;\n      case EvBadgeVariant.outline:\n        bg = Colors.transparent;\n        fg = theme.foreground;\n        border = theme.border;\n        break;\n      case EvBadgeVariant.destructive:\n        bg = theme.destructive;\n        fg = theme.destructiveForeground;\n        break;\n    }\n\n    return Container(\n      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),\n      decoration: BoxDecoration(\n        color: bg,\n        borderRadius: BorderRadius.circular(9999),\n        border: Border.all(color: border),\n      ),\n      child: Text(\n        label,\n        style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),\n      ),\n    );\n  }\n}\n"
+    }
+  ]
+}

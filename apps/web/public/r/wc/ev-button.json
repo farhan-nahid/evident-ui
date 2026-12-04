@@ -1,0 +1,11 @@
+{
+  "name": "ev-button",
+  "framework": "wc",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ev-button.js",
+      "content": "// Framework-agnostic Web Component (<ev-button>)\nexport class EvButton extends HTMLElement {\n  static get observedAttributes() {\n    return [\"variant\", \"size\", \"disabled\"];\n  }\n\n  connectedCallback() {\n    this.render();\n  }\n\n  attributeChangedCallback() {\n    this.render();\n  }\n\n  render() {\n    const variant = this.getAttribute(\"variant\") || \"primary\";\n    const size = this.getAttribute(\"size\") || \"md\";\n    const sizeClass = size === \"md\" ? \"\" : `ev-btn-${size}`;\n    this.className = [\"ev-btn\", `ev-btn-${variant}`, sizeClass]\n      .filter(Boolean)\n      .join(\" \");\n    if (!this.hasAttribute(\"role\")) {\n      this.setAttribute(\"role\", \"button\");\n    }\n    if (!this.hasAttribute(\"tabindex\") && !this.hasAttribute(\"disabled\")) {\n      this.setAttribute(\"tabindex\", \"0\");\n    }\n  }\n}\n\nif (typeof customElements !== \"undefined\" && !customElements.get(\"ev-button\")) {\n  customElements.define(\"ev-button\", EvButton);\n}\n"
+    }
+  ]
+}

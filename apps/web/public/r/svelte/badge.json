@@ -1,0 +1,11 @@
+{
+  "name": "badge",
+  "framework": "svelte",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Badge.svelte",
+      "content": "<script lang=\"ts\">\n  export let variant: \"primary\" | \"secondary\" | \"outline\" | \"destructive\" = \"primary\";\n</script>\n<span class=\"ev-badge ev-badge-{variant}\"><slot /></span>\n"
+    }
+  ]
+}

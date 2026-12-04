@@ -1,0 +1,11 @@
+{
+  "name": "badge",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/badge.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface BadgeProps extends React.ComponentPropsWithoutRef<\"span\"> {\n  variant?: \"primary\" | \"secondary\" | \"outline\" | \"destructive\";\n  children?: React.ReactNode;\n}\n\nconst BADGE_VARIANTS: Record<NonNullable<BadgeProps[\"variant\"]>, string> = {\n  primary: \"border-transparent bg-primary text-primary-foreground\",\n  secondary: \"border-transparent bg-secondary text-secondary-foreground\",\n  outline: \"border-border text-foreground\",\n  destructive: \"border-transparent bg-destructive text-destructive-foreground\",\n};\n\nexport function Badge({\n  variant = \"primary\",\n  className = \"\",\n  ...props\n}: BadgeProps) {\n  return (\n    <span\n      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-4 ${BADGE_VARIANTS[variant]} ${className}`.trim()}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

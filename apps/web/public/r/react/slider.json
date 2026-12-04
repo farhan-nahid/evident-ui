@@ -1,0 +1,11 @@
+{
+  "name": "slider",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/slider.tsx",
+      "content": "import * as React from \"react\";\n\nexport function Slider({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"input\">) {\n  return <input type=\"range\" className={`ev-slider ${className}`.trim()} {...props} />;\n}\n"
+    }
+  ]
+}

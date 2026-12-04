@@ -1,0 +1,11 @@
+{
+  "name": "button",
+  "framework": "vue",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Button.vue",
+      "content": "<script setup lang=\"ts\">\nwithDefaults(\n  defineProps<{\n    variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\";\n    size?: \"sm\" | \"md\" | \"lg\";\n  }>(),\n  { variant: \"primary\", size: \"md\" }\n);\n</script>\n\n<template>\n  <button\n    :class=\"['ev-btn', `ev-btn-${variant}`, size !== 'md' ? `ev-btn-${size}` : '']\"\n  >\n    <slot />\n  </button>\n</template>\n"
+    }
+  ]
+}

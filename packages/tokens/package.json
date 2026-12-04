@@ -1,0 +1,31 @@
+{
+  "name": "evident-ui-tokens",
+  "version": "0.1.0",
+  "description": "Design tokens for Evident UI compiling to CSS variables and Flutter ThemeExtension",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "tokens.json",
+    "README.md"
+  ],
+  "exports": {
+    "./css": "./dist/tokens.css",
+    "./json": "./tokens.json",
+    "./dart": "./dist/evident_tokens.dart"
+  },
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "flutter",
+    "tailwind",
+    "evident-ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "node build.mjs"
+  }
+}

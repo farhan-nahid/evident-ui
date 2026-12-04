@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+.dart_tool/
+build/
+.DS_Store
+*.log

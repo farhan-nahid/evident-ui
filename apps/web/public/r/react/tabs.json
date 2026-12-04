@@ -1,0 +1,11 @@
+{
+  "name": "tabs",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/tabs.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nexport function Tabs({\n  tabs,\n  defaultValue,\n}: {\n  tabs: Array<{ value: string; label: string; content: React.ReactNode }>;\n  defaultValue?: string;\n}) {\n  const [active, setActive] = React.useState(defaultValue || tabs[0]?.value);\n  const current = tabs.find((t) => t.value === active);\n\n  return (\n    <div>\n      <div role=\"tablist\" className=\"ev-tabs-list\">\n        {tabs.map((t) => (\n          <button\n            key={t.value}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={active === t.value}\n            data-state={active === t.value ? \"active\" : \"inactive\"}\n            className=\"ev-tabs-trigger\"\n            onClick={() => setActive(t.value)}\n          >\n            {t.label}\n          </button>\n        ))}\n      </div>\n      <div role=\"tabpanel\" className=\"ev-tabs-content\">\n        {current?.content}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

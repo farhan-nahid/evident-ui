@@ -1,0 +1,11 @@
+{
+  "name": "button",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface ButtonProps extends React.ComponentPropsWithoutRef<\"button\"> {\n  variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\";\n  size?: \"sm\" | \"md\" | \"lg\" | \"icon\";\n  children?: React.ReactNode;\n}\n\nconst VARIANTS: Record<NonNullable<ButtonProps[\"variant\"]>, string> = {\n  primary: \"bg-primary text-primary-foreground hover:opacity-90\",\n  secondary: \"bg-secondary text-secondary-foreground hover:opacity-85\",\n  outline: \"border border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground\",\n  ghost: \"bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground\",\n  destructive: \"bg-destructive text-destructive-foreground hover:opacity-90\",\n  link: \"bg-transparent text-primary underline underline-offset-4 hover:opacity-80\",\n};\n\nconst SIZES: Record<NonNullable<ButtonProps[\"size\"]>, string> = {\n  sm: \"h-8 px-3 text-xs\",\n  md: \"h-9 px-4 text-sm\",\n  lg: \"h-10 px-6 text-sm\",\n  icon: \"h-9 w-9 p-0\",\n};\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n  ({ variant = \"primary\", size = \"md\", className = \"\", ...props }, ref) => {\n    const classes = [\n      \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40\",\n      VARIANTS[variant],\n      SIZES[size],\n      className,\n    ]\n      .filter(Boolean)\n      .join(\" \");\n\n    return <button ref={ref} className={classes} {...props} />;\n  }\n);\nButton.displayName = \"Button\";\n"
+    }
+  ]
+}

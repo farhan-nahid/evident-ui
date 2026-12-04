@@ -1,0 +1,11 @@
+{
+  "name": "input-otp",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/input-otp.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nexport function InputOTP({\n  length = 6,\n  value = \"\",\n  onChange,\n}: {\n  length?: number;\n  value?: string;\n  onChange?: (val: string) => void;\n}) {\n  const refs = React.useRef<Array<HTMLInputElement | null>>([]);\n  const chars = Array.from({ length }, (_, i) => value[i] || \"\");\n\n  function handleChange(idx: number, ch: string) {\n    const clean = ch.slice(-1);\n    const next = [...chars];\n    next[idx] = clean;\n    onChange?.(next.join(\"\"));\n    if (clean && idx < length - 1) refs.current[idx + 1]?.focus();\n  }\n\n  return (\n    <div className=\"ev-otp-group\">\n      {chars.map((c, idx) => (\n        <input\n          key={idx}\n          ref={(el) => { refs.current[idx] = el; }}\n          className=\"ev-otp-slot\"\n          maxLength={1}\n          value={c}\n          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleChange(idx, e.target.value)}\n        />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

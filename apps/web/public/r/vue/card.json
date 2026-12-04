@@ -1,0 +1,11 @@
+{
+  "name": "card",
+  "framework": "vue",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Card.vue",
+      "content": "<template>\n  <div class=\"ev-card\">\n    <slot />\n  </div>\n</template>\n"
+    }
+  ]
+}

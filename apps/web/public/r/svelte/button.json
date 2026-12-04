@@ -1,0 +1,11 @@
+{
+  "name": "button",
+  "framework": "svelte",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Button.svelte",
+      "content": "<script lang=\"ts\">\n  export let variant: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" = \"primary\";\n  export let size: \"sm\" | \"md\" | \"lg\" = \"md\";\n</script>\n\n<button\n  class=\"ev-btn ev-btn-{variant} {size !== 'md' ? `ev-btn-${size}` : ''}\"\n  on:click\n  {...$$restProps}\n>\n  <slot />\n</button>\n"
+    }
+  ]
+}

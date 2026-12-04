@@ -1,0 +1,18 @@
+{
+  "name": "evident-ui-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:tokens": "bun run packages/tokens/build.mjs",
+    "build:css": "bun run packages/core-css/build.mjs",
+    "build:registry": "bun run registry/build-registry.mjs",
+    "build:cli": "bun run packages/cli/build.mjs",
+    "build": "bun run build:tokens && bun run build:css && bun run build:registry && bun run build:cli",
+    "dev:web": "bun run --cwd apps/web dev",
+    "publish:dry": "bun run build && npm publish --workspace=packages/tokens --dry-run && npm publish --workspace=packages/core-css --dry-run && npm publish --workspace=packages/cli --dry-run"
+  }
+}

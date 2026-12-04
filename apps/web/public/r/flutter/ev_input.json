@@ -1,0 +1,11 @@
+{
+  "name": "ev_input",
+  "framework": "flutter",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "lib/components/ui/ev_input.dart",
+      "content": "import 'package:flutter/material.dart';\nimport '../../packages/tokens/dist/evident_tokens.dart';\n\nclass EvInput extends StatelessWidget {\n  final TextEditingController? controller;\n  final String? placeholder;\n  final bool obscureText;\n  final ValueChanged<String>? onChanged;\n\n  const EvInput({\n    super.key,\n    this.controller,\n    this.placeholder,\n    this.obscureText = false,\n    this.onChanged,\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n\n    return SizedBox(\n      height: 36,\n      child: TextField(\n        controller: controller,\n        obscureText: obscureText,\n        onChanged: onChanged,\n        style: TextStyle(color: theme.foreground, fontSize: 14),\n        decoration: InputDecoration(\n          hintText: placeholder,\n          hintStyle: TextStyle(color: theme.mutedForeground, fontSize: 14),\n          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),\n          enabledBorder: OutlineInputBorder(\n            borderRadius: BorderRadius.circular(EvidentRadius.md),\n            borderSide: BorderSide(color: theme.input),\n          ),\n          focusedBorder: OutlineInputBorder(\n            borderRadius: BorderRadius.circular(EvidentRadius.md),\n            borderSide: BorderSide(color: theme.ring, width: 1.5),\n          ),\n        ),\n      ),\n    );\n  }\n}\n"
+    }
+  ]
+}

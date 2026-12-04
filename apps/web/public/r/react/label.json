@@ -1,0 +1,11 @@
+{
+  "name": "label",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/label.tsx",
+      "content": "import * as React from \"react\";\n\nexport function Label({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"label\"> & { children?: React.ReactNode }) {\n  return <label className={`ev-label ${className}`.trim()} {...props} />;\n}\n"
+    }
+  ]
+}

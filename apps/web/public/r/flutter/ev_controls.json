@@ -1,0 +1,11 @@
+{
+  "name": "ev_controls",
+  "framework": "flutter",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "lib/components/ui/ev_controls.dart",
+      "content": "import 'package:flutter/material.dart';\nimport '../../packages/tokens/dist/evident_tokens.dart';\n\nclass EvSwitch extends StatelessWidget {\n  final bool value;\n  final ValueChanged<bool> onChanged;\n\n  const EvSwitch({super.key, required this.value, required this.onChanged});\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n    return Switch(\n      value: value,\n      onChanged: onChanged,\n      activeTrackColor: theme.primary,\n      activeColor: theme.primaryForeground,\n    );\n  }\n}\n\nclass EvProgress extends StatelessWidget {\n  final double value; // 0.0 to 1.0\n\n  const EvProgress({super.key, required this.value});\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n    return ClipRRect(\n      borderRadius: BorderRadius.circular(9999),\n      child: LinearProgressIndicator(\n        value: value.clamp(0.0, 1.0),\n        minHeight: 8,\n        backgroundColor: theme.secondary,\n        valueColor: AlwaysStoppedAnimation<Color>(theme.primary),\n      ),\n    );\n  }\n}\n"
+    }
+  ]
+}

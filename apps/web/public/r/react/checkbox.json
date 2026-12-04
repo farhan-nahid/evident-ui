@@ -1,0 +1,11 @@
+{
+  "name": "checkbox",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "content": "import * as React from \"react\";\n\nexport function Checkbox({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"input\">) {\n  return <input type=\"checkbox\" className={`ev-checkbox ${className}`.trim()} {...props} />;\n}\n"
+    }
+  ]
+}

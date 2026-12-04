@@ -1,0 +1,11 @@
+{
+  "name": "ev-badge",
+  "framework": "wc",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ev-badge.js",
+      "content": "export class EvBadge extends HTMLElement {\n  static get observedAttributes() { return [\"variant\"]; }\n  connectedCallback() { this.render(); }\n  attributeChangedCallback() { this.render(); }\n  render() {\n    const variant = this.getAttribute(\"variant\") || \"primary\";\n    this.className = `ev-badge ev-badge-${variant}`;\n  }\n}\nif (typeof customElements !== \"undefined\" && !customElements.get(\"ev-badge\")) {\n  customElements.define(\"ev-badge\", EvBadge);\n}\n"
+    }
+  ]
+}

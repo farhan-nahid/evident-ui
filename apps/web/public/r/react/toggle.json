@@ -1,0 +1,11 @@
+{
+  "name": "toggle",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/toggle.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nexport function Toggle({\n  pressed = false,\n  onPressedChange,\n  children,\n  className = \"\",\n}: {\n  pressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  children?: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={pressed}\n      data-state={pressed ? \"on\" : \"off\"}\n      onClick={() => onPressedChange?.(!pressed)}\n      className={`ev-toggle ${className}`.trim()}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ToggleGroup({\n  options,\n  value,\n  onChange,\n}: {\n  options: Array<{ label: string; value: string }>;\n  value?: string;\n  onChange?: (val: string) => void;\n}) {\n  return (\n    <div className=\"ev-toggle-group\" role=\"group\">\n      {options.map((opt) => (\n        <Toggle\n          key={opt.value}\n          pressed={value === opt.value}\n          onPressedChange={() => onChange?.(opt.value)}\n        >\n          {opt.label}\n        </Toggle>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "button-group",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/button-group.tsx",
+      "content": "import * as React from \"react\";\n\nexport function ButtonGroup({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"div\"> & { children?: React.ReactNode }) {\n  return <div role=\"group\" className={`ev-btn-group ${className}`.trim()} {...props} />;\n}\n"
+    }
+  ]
+}

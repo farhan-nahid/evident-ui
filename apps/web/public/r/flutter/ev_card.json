@@ -1,0 +1,11 @@
+{
+  "name": "ev_card",
+  "framework": "flutter",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "lib/components/ui/ev_card.dart",
+      "content": "import 'package:flutter/material.dart';\nimport '../../packages/tokens/dist/evident_tokens.dart';\n\nclass EvCard extends StatelessWidget {\n  final Widget child;\n  final EdgeInsetsGeometry padding;\n\n  const EvCard({\n    super.key,\n    required this.child,\n    this.padding = const EdgeInsets.all(24),\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n\n    return Container(\n      padding: padding,\n      decoration: BoxDecoration(\n        color: theme.card,\n        borderRadius: BorderRadius.circular(EvidentRadius.lg),\n        border: Border.all(color: theme.border),\n      ),\n      child: child,\n    );\n  }\n}\n"
+    }
+  ]
+}

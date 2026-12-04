@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "../../../packages/core-css/dist/evident.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--ev-background);
+  --color-foreground: var(--ev-foreground);
+  --color-card: var(--ev-card);
+  --color-card-foreground: var(--ev-card-foreground);
+  --color-popover: var(--ev-popover);
+  --color-popover-foreground: var(--ev-popover-foreground);
+  --color-primary: var(--ev-primary);
+  --color-primary-foreground: var(--ev-primary-foreground);
+  --color-secondary: var(--ev-secondary);
+  --color-secondary-foreground: var(--ev-secondary-foreground);
+  --color-muted: var(--ev-muted);
+  --color-muted-foreground: var(--ev-muted-foreground);
+  --color-accent: var(--ev-accent);
+  --color-accent-foreground: var(--ev-accent-foreground);
+  --color-destructive: var(--ev-destructive);
+  --color-destructive-foreground: var(--ev-destructive-foreground);
+  --color-border: var(--ev-border);
+  --color-input: var(--ev-input);
+  --color-ring: var(--ev-ring);
+  --color-sidebar: var(--ev-sidebar);
+  --color-sidebar-foreground: var(--ev-sidebar-foreground);
+  --color-sidebar-border: var(--ev-sidebar-border);
+  --radius-sm: var(--ev-radius-sm);
+  --radius-md: var(--ev-radius-md);
+  --radius-lg: var(--ev-radius-lg);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@keyframes ev-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ev-zoom-in {
+  from { opacity: 0; transform: scale(0.95) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes ev-slide-right {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ev-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ev-popover-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ev-animate-fade { animation: ev-fade-in 150ms ease-out; }
+.ev-animate-modal { animation: ev-zoom-in 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ev-animate-sheet { animation: ev-slide-right 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ev-animate-drawer { animation: ev-slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ev-animate-popover { animation: ev-popover-in 140ms cubic-bezier(0.16, 1, 0.3, 1); }

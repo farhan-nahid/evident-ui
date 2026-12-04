@@ -1,0 +1,11 @@
+{
+  "name": "switch",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/switch.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nexport function Switch({\n  checked = false,\n  onCheckedChange,\n  disabled,\n}: {\n  checked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  disabled?: boolean;\n}) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      data-state={checked ? \"checked\" : \"unchecked\"}\n      disabled={disabled}\n      onClick={() => onCheckedChange?.(!checked)}\n      className=\"ev-switch\"\n    >\n      <span className=\"ev-switch-thumb\" />\n    </button>\n  );\n}\n"
+    }
+  ]
+}

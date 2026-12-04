@@ -1,0 +1,56 @@
+{
+  "frameworks": {
+    "react": [
+      "overlays",
+      "card",
+      "button-group",
+      "input",
+      "input-group",
+      "field",
+      "switch",
+      "ai-chat",
+      "input-otp",
+      "accordion",
+      "badge",
+      "calendar",
+      "toggle",
+      "combobox",
+      "menus",
+      "typography",
+      "slider",
+      "alert",
+      "label",
+      "feedback",
+      "checkbox",
+      "avatar",
+      "tabs",
+      "select",
+      "button",
+      "navigation",
+      "textarea",
+      "data-display",
+      "radio-group"
+    ],
+    "vue": [
+      "badge",
+      "card",
+      "button"
+    ],
+    "svelte": [
+      "button",
+      "badge"
+    ],
+    "wc": [
+      "ev-badge",
+      "ev-button"
+    ],
+    "flutter": [
+      "ev_badge",
+      "ev_button",
+      "ev_controls",
+      "ev_alert",
+      "ev_card",
+      "ev_input"
+    ]
+  }
+}

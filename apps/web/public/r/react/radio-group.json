@@ -1,0 +1,11 @@
+{
+  "name": "radio-group",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/radio-group.tsx",
+      "content": "import * as React from \"react\";\n\nexport function RadioGroup({\n  name,\n  options,\n  value,\n  onChange,\n}: {\n  name: string;\n  options: Array<{ label: string; value: string }>;\n  value?: string;\n  onChange?: (val: string) => void;\n}) {\n  return (\n    <div role=\"radiogroup\" style={{ display: \"grid\", gap: \"0.5rem\" }}>\n      {options.map((opt) => (\n        <label key={opt.value} style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"0.5rem\", fontSize: \"0.875rem\", cursor: \"pointer\" }}>\n          <input\n            type=\"radio\"\n            name={name}\n            value={opt.value}\n            checked={value === opt.value}\n            onChange={() => onChange?.(opt.value)}\n            className=\"ev-radio\"\n          />\n          {opt.label}\n        </label>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

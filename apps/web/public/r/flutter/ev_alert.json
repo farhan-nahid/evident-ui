@@ -1,0 +1,11 @@
+{
+  "name": "ev_alert",
+  "framework": "flutter",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "lib/components/ui/ev_alert.dart",
+      "content": "import 'package:flutter/material.dart';\nimport '../../packages/tokens/dist/evident_tokens.dart';\n\nclass EvAlert extends StatelessWidget {\n  final String title;\n  final String description;\n  final bool destructive;\n\n  const EvAlert({\n    super.key,\n    required this.title,\n    required this.description,\n    this.destructive = false,\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    final theme = Theme.of(context).extension<EvidentTheme>() ?? EvidentTheme.light;\n    final borderColor = destructive ? theme.destructive : theme.border;\n    final titleColor = destructive ? theme.destructive : theme.foreground;\n\n    return Container(\n      width: double.infinity,\n      padding: const EdgeInsets.all(16),\n      decoration: BoxDecoration(\n        color: theme.background,\n        borderRadius: BorderRadius.circular(EvidentRadius.lg),\n        border: Border.all(color: borderColor),\n      ),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: [\n          Text(title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: titleColor)),\n          const SizedBox(height: 4),\n          Text(description, style: TextStyle(fontSize: 13, color: theme.mutedForeground)),\n        ],\n      ),\n    );\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "input-group",
+  "framework": "react",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/ui/input-group.tsx",
+      "content": "import * as React from \"react\";\n\nexport function InputGroup({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"div\"> & { children?: React.ReactNode }) {\n  return <div className={`ev-input-group ${className}`.trim()} {...props} />;\n}\n\nexport function InputAddon({ className = \"\", ...props }: React.ComponentPropsWithoutRef<\"span\"> & { children?: React.ReactNode }) {\n  return <span className={`ev-input-addon ${className}`.trim()} {...props} />;\n}\n"
+    }
+  ]
+}
