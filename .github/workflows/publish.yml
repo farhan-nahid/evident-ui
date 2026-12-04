@@ -53,3 +53,7 @@ jobs:
           npm publish --workspace=packages/tokens --access public
           npm publish --workspace=packages/core-css --access public
           npm publish --workspace=packages/cli --access public
+
+      - name: Print npm debug log on failure
+        if: failure()
+        run: cat /home/runner/.npm/_logs/*-debug-*.log || true
