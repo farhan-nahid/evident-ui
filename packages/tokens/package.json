@@ -1,6 +1,6 @@
 {
   "name": "evident-ui-tokens",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Design tokens for Evident UI compiling to CSS variables and Flutter ThemeExtension",
   "license": "MIT",
   "type": "module",

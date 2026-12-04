@@ -1,6 +1,6 @@
 {
   "name": "evident-ui-core-css",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Ultra-lightweight (~3.4 KB gzipped) CSS variable UI layer for Evident UI",
   "license": "MIT",
   "type": "module",
